@@ -1,6 +1,6 @@
 {
 	"name": "ddcarousel",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "Lightweight, dependency-free carousel written in TypeScript and built for the modern web",
 	"type": "module",
 	"main": "./dist/ddcarousel.esm.js",
