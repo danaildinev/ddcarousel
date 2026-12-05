@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.0.1 (5 December 2026)
+
+- Updated dependencies to address security vulnerabilities.
+
 ## v2.0.0 (22 November 2026)
 
 Major TypeScript rewrite with a new modular architecture, modern ESM distribution, module lifecycle, and optimized production builds.
