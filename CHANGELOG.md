@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.0.2 (12 December 2026)
+
+- Resolved security vulnerabilities in development dependencies.
+
 ## v2.0.1 (5 December 2026)
 
 - Updated dependencies to address security vulnerabilities.
