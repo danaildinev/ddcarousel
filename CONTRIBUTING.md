@@ -9,10 +9,13 @@ Contributions are welcome! Bug reports, improvements, documentation updates, tes
 
 ## Getting started
 
-1. Fork the repository
+1. Fork the repository, including the `dev` branch
 2. Clone your fork
-3. Install dependencies
-4. Create a new branch for your changes
+3. Create a new branch from `dev` for your changes
+4. Install dependencies
+
+> **Note for pull requests:**  
+> Please submit all pull requests against the `dev` branch. The `master` branch is reserved for stable releases.
 
 ## Development
 
@@ -71,17 +74,19 @@ Keep commit messages short and descriptive. I do my best to keep commit messages
 
 ## Pull requests
 
-Before opening a pull request:
+Before opening a pull request, complete the following steps:
 
-1. Run TypeScript type checking
-2. Run the test suite
-3. Make sure the project builds successfully
-4. Update relevant documentation
-5. Keep the pull request focused on a single feature or a fix
+1. Make sure the target branch is `dev`
+2. Run TypeScript type checking
+3. Run the test suite
+4. Make sure the project builds successfully
+5. Update relevant documentation
+6. Keep the pull request focused on a single feature or a fix
 
 Please include a clear title and description of what was changed and why.
 
-If the pull request is related to an existing issue, make sure to reference it in the description. Use a [GitHub closing keyword](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) such as Fixes #7 when the pull request should automatically close the issue after merging.
+If the pull request is related to an existing issue, please reference
+it in the description (e.g. `Fixes #77`).
 
 ## Reporting bugs
 
