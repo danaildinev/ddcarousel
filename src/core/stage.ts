@@ -372,7 +372,8 @@ export default class Stage {
 
         const slidesHeights = [];
 
-        for (var i = 0; i < this.#slides.length; i++) {
+        // Apply dimensions to all slides before reading their layout.
+        for (let i = 0; i < this.#slides.length; i++) {
             const slide = this.#slides[i];
             if (slide === undefined) {
                 console.warn(`Slide ${i} is undefined and won't be processed!`);
@@ -380,6 +381,13 @@ export default class Stage {
             }
 
             this.#updateSlideDimensions(slide);
+        }
+
+        for (let i = 0; i < this.#slides.length; i++) {
+            const slide = this.#slides[i];
+            if (slide === undefined) {
+                continue;
+            }
 
             const slideCurrent = slide.firstElementChild as HTMLDivElement;
             if (!slideCurrent) {

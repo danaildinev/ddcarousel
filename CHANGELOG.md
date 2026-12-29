@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Reduce forced layout recalculations by updating slide dimensions before measuring slide heights.
+
 ## v2.0.2 (12 December 2026)
 
 - Resolved security vulnerabilities in development dependencies.
