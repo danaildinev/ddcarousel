@@ -548,6 +548,24 @@ describe("Stage core", () => {
         expect(items().map(item => item.style.width)).toEqual(["90px", "90px"]);
     });
 
+    it.each([false, true])("writes all slide dimensions before measuring height (vertical: %s)", (vertical) => {
+        renderCarousel(3, { width: 600, height: 300 });
+        const measurements: string[][] = [];
+        const dimension = vertical ? "height" : "width";
+        vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (this: HTMLElement) {
+            if (this.parentElement?.classList.contains(CSS_CLASSES.item)) {
+                measurements.push(items().map(item => item.style[dimension]));
+            }
+            return 50;
+        });
+
+        new Carousel(baseConfig({ pagination: false, items: 3, vertical }));
+
+        const expected = Array(3).fill(vertical ? "100px" : "200px");
+        expect(measurements).toHaveLength(3);
+        expect(measurements).toEqual([expected, expected, expected]);
+    });
+
     it("sets auto height to the tallest visible slide", async () => {
         renderCarousel(3);
 
