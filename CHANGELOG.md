@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed arrow key navigation at the first and last pages in loop mode.
+
 ## v2.0.2 (12 December 2026)
 
 - Resolved security vulnerabilities in development dependencies.
