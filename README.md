@@ -347,7 +347,7 @@ import ddcarousel, {
     - `closest` - snap to the slide closest to the drag's ending position
     - Using `closest` automatically enables `centerSlide` and works best with `dragMaxDistance: 0`
 
-- `keyboardNavigation` - Enable navigation using keyboard arrow keys (boolean, default: `false`)
+- `keyboardNavigation` - Enable navigation using keyboard arrow keys. With `loop` enabled, the arrow keys wrap between the first and last pages (boolean, default: `false`)
 
 - `vertical` - Enable vertical carousel orientation (boolean, default: `false`)
 

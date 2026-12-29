@@ -724,21 +724,22 @@ export default class Stage {
             return;
         }
 
-        let page;
+        let direction: "prev" | "next";
         switch (e.key) {
             case "ArrowLeft":
             case "ArrowUp":
-                page = this.currentPage - 1;
-                e.preventDefault();
+                direction = "prev";
                 break;
             case "ArrowRight":
             case "ArrowDown":
-                page = this.currentPage + 1;
-                e.preventDefault();
+                direction = "next";
                 break;
+            default:
+                return;
         }
 
-        this.#events.emit(EVENTS.PAGE_CHANGE_REQUEST, { index: page });
+        e.preventDefault();
+        this.#events.emit(EVENTS.PAGE_CHANGE_REQUEST, { index: direction });
     }
 
     static getViewportCenter(container: HTMLDivElement, vertical: boolean) {

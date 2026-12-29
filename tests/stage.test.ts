@@ -318,6 +318,39 @@ describe("Stage core", () => {
         expect(carousel.getCurrentPage()).toBe(1);
     });
 
+    it.each([
+        ["ArrowLeft", 0, 2],
+        ["ArrowUp", 0, 2],
+        ["ArrowRight", 2, 0],
+        ["ArrowDown", 2, 0],
+    ] as const)("wraps with %s from page %i to page %i in loop mode", async (key, start, expected) => {
+        renderCarousel(3);
+        const carousel = new Carousel(baseConfig({ items: 1, loop: true, keyboardNavigation: true }));
+        await carousel.ready;
+        carousel.changePage(start, false);
+
+        const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+        window.dispatchEvent(event);
+
+        expect(event.defaultPrevented).toBe(true);
+        expect(carousel.getCurrentPage()).toBe(expected);
+        carousel.destroy();
+    });
+
+    it("ignores unrelated keys when keyboard navigation is enabled", () => {
+        renderCarousel(3);
+        const carousel = new Carousel(baseConfig({ keyboardNavigation: true }));
+        const onRequest = vi.fn();
+        carousel.on(EVENTS.PAGE_CHANGE_REQUEST, onRequest);
+
+        const event = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+        window.dispatchEvent(event);
+
+        expect(event.defaultPrevented).toBe(false);
+        expect(onRequest).not.toHaveBeenCalled();
+        carousel.destroy();
+    });
+
     it("does not navigate with arrow keys while typing in an input", () => {
         renderCarousel(3);
         const input = document.createElement("input");
